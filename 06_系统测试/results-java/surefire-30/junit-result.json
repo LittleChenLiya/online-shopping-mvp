@@ -1,0 +1,187 @@
+{
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "skipped": 0,
+  "time": 10.66,
+  "classes": [
+    {
+      "name": "cn.course.shopping.LegacyDatabaseCompatibilityTest",
+      "tests": 1,
+      "time": 0.711,
+      "cases": [
+        {
+          "name": "continuesFrozenTradeFromActualPythonDatabaseWithoutResettingPassword",
+          "time": 0.692,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "name": "cn.course.shopping.PasswordCompatibilityTest",
+      "tests": 3,
+      "time": 0.271,
+      "cases": [
+        {
+          "name": "randomSaltAndMalformedHashes",
+          "time": 0.165,
+          "status": "pass"
+        },
+        {
+          "name": "verifiesPbkdf2Sha256KnownVector",
+          "time": 0.002,
+          "status": "pass"
+        },
+        {
+          "name": "verifiesUnicodePasswordFromIndependentImplementation",
+          "time": 0.102,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "name": "cn.course.shopping.SystemAcceptanceExtendedTest",
+      "tests": 10,
+      "time": 5.16,
+      "cases": [
+        {
+          "name": "freezeRequiresMatchingIntentOfSameProduct",
+          "time": 0.959,
+          "status": "pass"
+        },
+        {
+          "name": "databaseUniqueIndexBlocksSecondUnsoldProduct",
+          "time": 0.267,
+          "status": "pass"
+        },
+        {
+          "name": "frozenProductRejectsNewIntentAndKeepsPublicStatus",
+          "time": 0.171,
+          "status": "pass"
+        },
+        {
+          "name": "phoneVariantsNormalizeToSameNumber",
+          "time": 0.191,
+          "status": "pass"
+        },
+        {
+          "name": "soldProductThenNextCycleVisible",
+          "time": 0.173,
+          "status": "pass"
+        },
+        {
+          "name": "logoutOnlyEndsCurrentSession",
+          "time": 0.199,
+          "status": "pass"
+        },
+        {
+          "name": "priceBoundaryValuesRoundTrip",
+          "time": 0.208,
+          "status": "pass"
+        },
+        {
+          "name": "eventLogIsCompleteAuditTrail",
+          "time": 0.168,
+          "status": "pass"
+        },
+        {
+          "name": "sessionCookieHasStrictAttributes",
+          "time": 0.136,
+          "status": "pass"
+        },
+        {
+          "name": "publicEndpointsNeverExposeBuyerContact",
+          "time": 0.143,
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "name": "cn.course.shopping.SystemAcceptanceTest",
+      "tests": 16,
+      "time": 4.52,
+      "cases": [
+        {
+          "name": "reinitializeKeepsDataAndChangedPassword",
+          "time": 0.459,
+          "status": "pass"
+        },
+        {
+          "name": "rejectedOperationDoesNotChangeState",
+          "time": 0.15,
+          "status": "pass"
+        },
+        {
+          "name": "fullWorkflowAndHistory",
+          "time": 0.225,
+          "status": "pass"
+        },
+        {
+          "name": "validationAndDuplicateIntent",
+          "time": 0.208,
+          "status": "pass"
+        },
+        {
+          "name": "specialCharactersSavedAsData",
+          "time": 0.135,
+          "status": "pass"
+        },
+        {
+          "name": "rejectsWrongJsonFieldTypesAndCountsUnicodeCharacters",
+          "time": 0.143,
+          "status": "pass"
+        },
+        {
+          "name": "expiredAndForgedSessions",
+          "time": 0.126,
+          "status": "pass"
+        },
+        {
+          "name": "staticFilesAndPrivatePaths",
+          "time": 0.136,
+          "status": "pass"
+        },
+        {
+          "name": "malformedJsonAndBodyLimit",
+          "time": 1.081,
+          "status": "pass"
+        },
+        {
+          "name": "concurrentDuplicateIntent",
+          "time": 0.154,
+          "status": "pass"
+        },
+        {
+          "name": "concurrentPublish",
+          "time": 0.138,
+          "status": "pass"
+        },
+        {
+          "name": "requestGuards",
+          "time": 0.062,
+          "status": "pass"
+        },
+        {
+          "name": "conflictingTradeResultsAreConsistent",
+          "time": 0.159,
+          "status": "pass"
+        },
+        {
+          "name": "concurrentFreezeSelectsOneBuyer",
+          "time": 0.152,
+          "status": "pass"
+        },
+        {
+          "name": "authenticationPasswordAndLogout",
+          "time": 0.539,
+          "status": "pass"
+        },
+        {
+          "name": "limitsDoNotCreateProduct",
+          "time": 0.251,
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}
