@@ -408,4 +408,4 @@ CI已改为Java构建与测试；本地结果与未执行的Docker/CI分开记�
 
 可选浏览器回归需要Node 22+及Edge（Windows默认）或Playwright Chromium：运行 `npm ci`、`npm run test:browser`。非Windows先执行 `npx playwright install chromium`。脚本会自动启动已构建JAR，使用隔离数据库，生成截图与JSON结果。运行购物系统本身不需要Node。
 
-原始PPT、演示视频和Word需求保留；[历史汇报](docs/presentation-2026-10-15/) · [第一阶段归档](legacy/README.md) · [Wiki](https://github.com/LittleChenLiya/online-shopping-mvp/wiki)。
+原始PPT、演示视频和Word需求保留；[历史汇报](docs/presentation-2026-10-15/) · [第一阶段归档](legacy/README.md) · [Wiki](https://github.com/LittleChenLiya/online-shopping-mvp/wiki)。<img width="1080" height="1518" alt="174a4f91-acb4-410f-8d0a-a7197ac33cf7" src="https://github.com/user-attachments/assets/93b7cb09-2cec-4683-83e3-a1d31873a678" />
