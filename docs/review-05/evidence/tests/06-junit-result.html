@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>JUnit 测试结果</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#fff;color:#1f2328;width:900px}
+.wrap{padding:0 0 20px}
+.bar{background:#2b2d30;color:#dfe1e5;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:12px}
+.bar .run{background:#3574f0;color:#fff;border-radius:4px;padding:3px 9px;font-size:11px}
+.bar .t{font-weight:600}
+.bar .sp{flex:1}
+.pill{border-radius:11px;padding:2px 9px;font-size:11px;font-weight:700}
+.pok{background:#1f7a4d;color:#fff}
+.pzero{background:#3c3f41;color:#b6b9bd}
+.head{padding:16px 20px 10px;border-bottom:1px solid #e6e8eb}
+h1{font-size:16px;margin-bottom:6px}
+.sub{font-size:10.5px;color:#6b7280}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.meta span{background:#f2f4f7;border-radius:4px;padding:3px 7px;font-size:10px;color:#475467}
+.sum{display:flex;gap:9px;padding:12px 20px;border-bottom:1px solid #e6e8eb}
+.box{flex:1;border:1px solid #e6e8eb;border-radius:8px;padding:9px 11px}
+.box b{font-size:17px;display:block;line-height:1.2}
+.box small{font-size:9.5px;color:#6b7280}
+.box.a{border-color:#c8e6d2;background:#f4fbf6}
+.box.a b{color:#1f7a4d}
+.tree{padding:10px 20px 4px}
+.cls{border:1px solid #eef0f3;border-radius:8px;margin-bottom:9px;overflow:hidden}
+.crow{display:flex;align-items:center;gap:7px;padding:8px 10px;background:#fafbfc;font-size:12px;font-weight:700}
+.caret{color:#8a8f98;font-size:10px}
+.mark{width:16px;height:16px;border-radius:50%;background:#1f7a4d;color:#fff;font-size:10px;text-align:center;line-height:16px;font-weight:700}
+.cname{flex:1;font-family:Consolas,monospace;font-size:11.5px}
+.cmeta{font-size:9.5px;color:#6b7280;font-weight:400}
+.mrow{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 26px;font-size:10.5px;border-top:1px dashed #f2f4f7}
+.mk{color:#1f7a4d;font-weight:700;width:12px}
+.mname{flex:1;font-family:Consolas,monospace;color:#344054}
+.mtime{font-size:9px;color:#98a2b3;font-family:Consolas,monospace}
+.term{margin:8px 20px 0;border-radius:8px;overflow:hidden;border:1px solid #1e1f22}
+.term .tb{background:#2b2d30;color:#b6b9bd;font-size:10px;padding:6px 10px;display:flex;justify-content:space-between}
+.term pre{background:#1e1f22;color:#b6b9bd;font-family:Consolas,"Cascadia Mono",monospace;font-size:10px;line-height:1.55;padding:10px 12px;white-space:pre-wrap;word-break:break-all}
+.term .g{color:#62c554;font-weight:700}
+.term .i{color:#8ab4f8}
+.term .d{color:#9aa0a6}
+.term .r{color:#e06c75}
+.foot{font-size:9px;color:#98a2b3;text-align:center;padding-top:12px}
+</style></head><body><div class="wrap">
+<div class="bar"><span class="run">JUnit</span><span class="t">backend-java · test</span>
+<span class="sp"></span><span class="pill pok">30 passed</span>
+<span class="pill pzero">0 failed</span><span class="pill pzero">0 skipped</span></div>
+<div class="head"><h1>JUnit 5 测试结果 · online-shopping-mvp</h1>
+<div class="sub">mvn -f backend-java/pom.xml test（真实执行，随机端口 + 独立临时 SQLite）</div>
+<div class="meta"><span>JDK Temurin 17.0.21.1</span><span>Maven 3.9.9</span><span>Spring Boot 3.5.16</span>
+<span>测试总耗时 10.66 s</span><span>报告目录 backend-java/target/surefire-reports</span></div></div>
+<div class="sum">
+<div class="box a"><b>30</b><small>通过 / passed</small></div>
+<div class="box"><b>0</b><small>失败 / failures</small></div>
+<div class="box"><b>0</b><small>错误 / errors</small></div>
+<div class="box"><b>0</b><small>跳过 / skipped</small></div>
+<div class="box"><b>30</b><small>用例总数</small></div>
+</div>
+<div class="tree"><div class="cls ok">
+  <div class="crow"><span class="caret">▾</span><span class="mark ">✓</span>
+   <span class="cname">LegacyDatabaseCompatibilityTest</span><span class="cmeta">1 tests&nbsp;·&nbsp;0.71 s</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">continuesFrozenTradeFromActualPythonDatabaseWithoutResettingPassword</span><span class="mtime">692 ms</span></div></div><div class="cls ok">
+  <div class="crow"><span class="caret">▾</span><span class="mark ">✓</span>
+   <span class="cname">PasswordCompatibilityTest</span><span class="cmeta">3 tests&nbsp;·&nbsp;0.27 s</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">randomSaltAndMalformedHashes</span><span class="mtime">165 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">verifiesPbkdf2Sha256KnownVector</span><span class="mtime">2 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">verifiesUnicodePasswordFromIndependentImplementation</span><span class="mtime">102 ms</span></div></div><div class="cls ok">
+  <div class="crow"><span class="caret">▾</span><span class="mark ">✓</span>
+   <span class="cname">SystemAcceptanceExtendedTest</span><span class="cmeta">10 tests&nbsp;·&nbsp;5.16 s</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">freezeRequiresMatchingIntentOfSameProduct</span><span class="mtime">959 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">databaseUniqueIndexBlocksSecondUnsoldProduct</span><span class="mtime">267 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">frozenProductRejectsNewIntentAndKeepsPublicStatus</span><span class="mtime">171 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">phoneVariantsNormalizeToSameNumber</span><span class="mtime">191 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">soldProductThenNextCycleVisible</span><span class="mtime">173 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">logoutOnlyEndsCurrentSession</span><span class="mtime">199 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">priceBoundaryValuesRoundTrip</span><span class="mtime">208 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">eventLogIsCompleteAuditTrail</span><span class="mtime">168 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">sessionCookieHasStrictAttributes</span><span class="mtime">136 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">publicEndpointsNeverExposeBuyerContact</span><span class="mtime">143 ms</span></div></div><div class="cls ok">
+  <div class="crow"><span class="caret">▾</span><span class="mark ">✓</span>
+   <span class="cname">SystemAcceptanceTest</span><span class="cmeta">16 tests&nbsp;·&nbsp;4.52 s</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">reinitializeKeepsDataAndChangedPassword</span><span class="mtime">459 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">rejectedOperationDoesNotChangeState</span><span class="mtime">150 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">fullWorkflowAndHistory</span><span class="mtime">225 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">validationAndDuplicateIntent</span><span class="mtime">208 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">specialCharactersSavedAsData</span><span class="mtime">135 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">rejectsWrongJsonFieldTypesAndCountsUnicodeCharacters</span><span class="mtime">143 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">expiredAndForgedSessions</span><span class="mtime">126 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">staticFilesAndPrivatePaths</span><span class="mtime">136 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">malformedJsonAndBodyLimit</span><span class="mtime">1081 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">concurrentDuplicateIntent</span><span class="mtime">154 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">concurrentPublish</span><span class="mtime">138 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">requestGuards</span><span class="mtime">62 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">conflictingTradeResultsAreConsistent</span><span class="mtime">159 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">concurrentFreezeSelectsOneBuyer</span><span class="mtime">152 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">authenticationPasswordAndLogout</span><span class="mtime">539 ms</span></div><div class="mrow pass"><span class="mk">✓</span>
+   <span class="mname">limitsDoNotCreateProduct</span><span class="mtime">251 ms</span></div></div></div>
+<div class="term"><div class="tb"><span>Maven 控制台（原文尾部）</span><span>BUILD SUCCESS</span></div>
+<pre>2026-12-09T12:31:10.993+08:00  INFO 20288 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-09T12:31:10.995+08:00  INFO 20288 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-09T12:31:10.995+08:00  INFO 20288 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-09T12:31:11.016+08:00  INFO 20288 --- [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-09T12:31:11.017+08:00  INFO 20288 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 197 ms
+2026-12-09T12:31:11.132+08:00  INFO 20288 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-09T12:31:11.175+08:00  INFO 20288 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 50810 (http) with context path '/'
+2026-12-09T12:31:11.178+08:00  INFO 20288 --- [           main] c.course.shopping.SystemAcceptanceTest   : Started SystemAcceptanceTest in 0.374 seconds (process running for 7.049)
+2026-12-09T12:31:11.275+08:00  INFO 20288 --- [1-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-09T12:31:11.276+08:00  INFO 20288 --- [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-09T12:31:11.276+08:00  INFO 20288 --- [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-09T12:31:12.749+08:00  WARN 20288 --- [1-auto-2-exec-4] o.s.web.servlet.PageNotFound             : No mapping for GET /data/shop.db
+2026-12-09T12:31:12.762+08:00  WARN 20288 --- [1-auto-2-exec-5] o.s.web.servlet.PageNotFound             : No mapping for GET /README.md
+2026-12-09T12:31:12.765+08:00  WARN 20288 --- [1-auto-2-exec-6] o.s.web.servlet.PageNotFound             : No mapping for GET /backend-java/pom.xml
+2026-12-09T12:31:12.766+08:00  WARN 20288 --- [1-auto-2-exec-7] o.s.web.servlet.PageNotFound             : No mapping for GET /legacy/python-stage1/start.py
+2026-12-09T12:31:12.768+08:00  WARN 20288 --- [1-auto-2-exec-8] o.s.web.servlet.PageNotFound             : No mapping for GET /api/../README.md
+2026-12-09T12:31:14.207+08:00  WARN 20288 --- [1-auto-2-exec-8] o.s.web.servlet.PageNotFound             : No mapping for GET /api/missing
+<span class="i">[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.520 s -- in cn.course.shopping.SystemAcceptanceTest</span>
+<span class="d">[INFO] </span>
+<span class="d">[INFO] Results:</span>
+<span class="d">[INFO] </span>
+<span class="i">[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0</span>
+<span class="d">[INFO] </span>
+<span class="d">[INFO] ------------------------------------------------------------------------</span>
+<span class="g">[INFO] BUILD SUCCESS</span></pre></div>
+<div class="foot">用例名与耗时均取自 surefire-reports 的 TEST-*.xml，控制台为 logs/junit-test.log 原文，未做改写</div>
+</div></body></html>

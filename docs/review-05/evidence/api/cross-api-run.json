@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "project": "online-shopping-mvp（第 12 组）",
+    "scope": "跨接口验收：认证 → 发布 → 读取 → 意向 → 冻结 → 成交 → 状态回读 → 拒绝路径",
+    "target": "http://127.0.0.1:8000",
+    "executed_at": "2026-11-25 21:12:43",
+    "runtime": "Temurin JDK 17.0.21.1 + Spring Boot 3.5.16 + SQLite（data/shop.db）",
+    "build": "backend-java/target/online-shopping.jar（Maven package）"
+  },
+  "summary": {
+    "steps": 15,
+    "matched": 15,
+    "total_ms": 445.3,
+    "executed_at": "2026-11-25 21:12:43"
+  },
+  "steps": [
+    {
+      "no": 1,
+      "label": "读取会话状态（匿名）",
+      "check": "初始无会话：logged_in=false",
+      "method": "GET",
+      "path": "/api/account",
+      "url": "http://127.0.0.1:8000/api/account",
+      "req_headers": {
+        "Accept": "*/*"
+      },
+      "cookie": "未携带（匿名请求）",
+      "req_body": null,
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"logged_in\":false,\"username\":\"seller\"}",
+      "set_cookie": [],
+      "ms": 47.0
+    },
+    {
+      "no": 2,
+      "label": "未登录直接发布商品（拒绝）",
+      "check": "无 Cookie 的写操作应被 401 拒绝",
+      "method": "POST",
+      "path": "/api/products",
+      "url": "http://127.0.0.1:8000/api/products",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Requested-With": "ShopApp"
+      },
+      "cookie": "未携带（匿名请求）",
+      "req_body": "{\"name\":\"匿名发布尝试\",\"description\":\"未登录不应成功\",\"price\":\"199.00\",\"image\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\"}",
+      "status": 401,
+      "expect": 401,
+      "matched": true,
+      "resp_body": "{\"error\":\"请先登录卖家账号\"}",
+      "set_cookie": [],
+      "ms": 15.4
+    },
+    {
+      "no": 3,
+      "label": "卖家登录",
+      "check": "响应下发 Set-Cookie（HttpOnly/SameSite=Strict/Path=/，8 小时）",
+      "method": "POST",
+      "path": "/api/login",
+      "url": "http://127.0.0.1:8000/api/login",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Requested-With": "ShopApp"
+      },
+      "cookie": "携带 shop_session（值已省略）",
+      "req_body": "{\"username\":\"seller\",\"password\":\"seller12345\"}",
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"message\":\"登录成功\"}",
+      "set_cookie": [
+        "shop_session=…（Set-Cookie 已下发）"
+      ],
+      "ms": 82.7
+    },
+    {
+      "no": 4,
+      "label": "发布商品（卖家会话）",
+      "check": "商品进入 active，返回 id",
+      "method": "POST",
+      "path": "/api/products",
+      "url": "http://127.0.0.1:8000/api/products",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Requested-With": "ShopApp"
+      },
+      "cookie": "携带 shop_session（值已省略）",
+      "req_body": "{\"name\":\"手作陶瓷杯\",\"description\":\"手工拉坯，釉色青灰，容量 350ml，附手写卡片。\",\"price\":\"128.00\",\"image\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\"}",
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"message\":\"商品已发布\",\"id\":1}",
+      "set_cookie": [],
+      "ms": 28.3
+    },
+    {
+      "no": 5,
+      "label": "买家读取商品（公开接口）",
+      "check": "同一 id 的公开对象；price 元字符串 → price_cents",
+      "method": "GET",
+      "path": "/api/product",
+      "url": "http://127.0.0.1:8000/api/product",
+      "req_headers": {
+        "Accept": "*/*"
+      },
+      "cookie": "未携带（匿名请求）",
+      "req_body": null,
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"product\":{\"id\":1,\"name\":\"手作陶瓷杯\",\"description\":\"手工拉坯，釉色青灰，容量 350ml，附手写卡片。\",\"image\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\",\"price_cents\":12800,\"status\":\"active\",\"created_at\":\"2026-11-25 21:12:43\"}}",
+      "set_cookie": [],
+      "ms": 13.5
+    },
+    {
+      "no": 6,
+      "label": "买家提交购买意向",
+      "check": "意向写入 pending，返回意向 id",
+      "method": "POST",
+      "path": "/api/intents",
+      "url": "http://127.0.0.1:8000/api/intents",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Requested-With": "ShopApp"
+      },
+      "cookie": "未携带（匿名请求）",
+      "req_body": "{\"product_id\":1,\"buyer_name\":\"庄云月\",\"contact\":\"13800001234\",\"note\":\"周末面交可以吗？\"}",
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"message\":\"意向已提交，请等待卖家联系；付款与交货在线下完成\",\"id\":1}",
+      "set_cookie": [],
+      "ms": 31.2
+    },
+    {
+      "no": 7,
+      "label": "卖家查看交易视图",
+      "check": "product / intents[] / events[] 三视图一致",
+      "method": "GET",
+      "path": "/api/trades",
+      "url": "http://127.0.0.1:8000/api/trades",
+      "req_headers": {
+        "Accept": "*/*"
+      },
+      "cookie": "携带 shop_session（值已省略）",
+      "req_body": null,
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"product\":{\"id\":1,\"name\":\"手作陶瓷杯\",\"description\":\"手工拉坯，釉色青灰，容量 350ml，附手写卡片。\",\"image\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\",\"price_cents\":12800,\"status\":\"active\",\"selected_intent_id\":null,\"created_at\":\"2026-11-25 21:12:43\",\"sold_at\":null},\"intents\":[{\"id\":1,\"product_id\":1,\"buyer_name\":\"庄云月\",\"contact\":\"13800001234\",\"note\":\"周末面交可以吗？\",\"status\":\"pending\",\"created_at\":\"2026-11-25 21:12:43\",\"product_name\":\"手作陶瓷杯\"}],\"events\":[]}",
+      "set_cookie": [],
+      "ms": 5.4
+    },
+    {
+      "no": 8,
+      "label": "冻结交易（选择该意向）",
+      "check": "商品 frozen、意向 selected、写入 freeze 事件（同一事务）",
+      "method": "POST",
+      "path": "/api/trade",
+      "url": "http://127.0.0.1:8000/api/trade",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Requested-With": "ShopApp"
+      },
+      "cookie": "携带 shop_session（值已省略）",
+      "req_body": "{\"product_id\":1,\"action\":\"freeze\",\"intent_id\":1}",
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"message\":\"商品已冻结，请在线下完成交易\"}",
+      "set_cookie": [],
+      "ms": 8.0
+    },
+    {
+      "no": 9,
+      "label": "买家回读（状态同步）",
+      "check": "写接口改变的状态在公开读接口立即一致（frozen）",
+      "method": "GET",
+      "path": "/api/product",
+      "url": "http://127.0.0.1:8000/api/product",
+      "req_headers": {
+        "Accept": "*/*"
+      },
+      "cookie": "未携带（匿名请求）",
+      "req_body": null,
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"product\":{\"id\":1,\"name\":\"手作陶瓷杯\",\"description\":\"手工拉坯，釉色青灰，容量 350ml，附手写卡片。\",\"image\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\",\"price_cents\":12800,\"status\":\"frozen\",\"created_at\":\"2026-11-25 21:12:43\"}}",
+      "set_cookie": [],
+      "ms": 28.2
+    },
+    {
+      "no": 10,
+      "label": "确认成交",
+      "check": "商品 sold 并写 sold_at；其余意向 closed",
+      "method": "POST",
+      "path": "/api/trade",
+      "url": "http://127.0.0.1:8000/api/trade",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Requested-With": "ShopApp"
+      },
+      "cookie": "携带 shop_session（值已省略）",
+      "req_body": "{\"product_id\":1,\"action\":\"success\"}",
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"message\":\"交易成功，商品已下架，可以发布下一件商品\"}",
+      "set_cookie": [],
+      "ms": 17.1
+    },
+    {
+      "no": 11,
+      "label": "卖家历史（含 sold_at）",
+      "check": "已售商品保留在历史列表",
+      "method": "GET",
+      "path": "/api/products",
+      "url": "http://127.0.0.1:8000/api/products",
+      "req_headers": {
+        "Accept": "*/*"
+      },
+      "cookie": "携带 shop_session（值已省略）",
+      "req_body": null,
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"products\":[{\"id\":1,\"name\":\"手作陶瓷杯\",\"description\":\"手工拉坯，釉色青灰，容量 350ml，附手写卡片。\",\"image\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\",\"price_cents\":12800,\"status\":\"sold\",\"selected_intent_id\":1,\"created_at\":\"2026-11-25 21:12:43\",\"sold_at\":\"2026-11-25 21:12:43\"}]}",
+      "set_cookie": [],
+      "ms": 29.8
+    },
+    {
+      "no": 12,
+      "label": "成交后买家侧下架",
+      "check": "公开接口返回 null",
+      "method": "GET",
+      "path": "/api/product",
+      "url": "http://127.0.0.1:8000/api/product",
+      "req_headers": {
+        "Accept": "*/*"
+      },
+      "cookie": "未携带（匿名请求）",
+      "req_body": null,
+      "status": 200,
+      "expect": 200,
+      "matched": true,
+      "resp_body": "{\"product\":null}",
+      "set_cookie": [],
+      "ms": 18.1
+    },
+    {
+      "no": 13,
+      "label": "已售商品再提交意向（冲突）",
+      "check": "商品不可接收意向 → 409",
+      "method": "POST",
+      "path": "/api/intents",
+      "url": "http://127.0.0.1:8000/api/intents",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Requested-With": "ShopApp"
+      },
+      "cookie": "未携带（匿名请求）",
+      "req_body": "{\"product_id\":1,\"buyer_name\":\"庄云月\",\"contact\":\"13800001234\"}",
+      "status": 409,
+      "expect": 409,
+      "matched": true,
+      "resp_body": "{\"error\":\"商品当前不可购买，请刷新页面\"}",
+      "set_cookie": [],
+      "ms": 29.3
+    },
+    {
+      "no": 14,
+      "label": "缺少安全标识的写请求（拒绝）",
+      "check": "缺 X-Requested-With: ShopApp → 403",
+      "method": "POST",
+      "path": "/api/products",
+      "url": "http://127.0.0.1:8000/api/products",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8"
+      },
+      "cookie": "携带 shop_session（值已省略）",
+      "req_body": "{\"name\":\"缺少安全标识\",\"description\":\"应被拒绝\",\"price\":\"9.90\",\"image\":\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==\"}",
+      "status": 403,
+      "expect": 403,
+      "matched": true,
+      "resp_body": "{\"error\":\"请求缺少安全标识\"}",
+      "set_cookie": [],
+      "ms": 12.4
+    },
+    {
+      "no": 15,
+      "label": "错误密码登录（拒绝）",
+      "check": "凭据错误 → 401，且不产生会话",
+      "method": "POST",
+      "path": "/api/login",
+      "url": "http://127.0.0.1:8000/api/login",
+      "req_headers": {
+        "Accept": "*/*",
+        "Content-Type": "application/json; charset=utf-8",
+        "X-Requested-With": "ShopApp"
+      },
+      "cookie": "未携带（匿名请求）",
+      "req_body": "{\"username\":\"seller\",\"password\":\"wrong-pass-123\"}",
+      "status": 401,
+      "expect": 401,
+      "matched": true,
+      "resp_body": "{\"error\":\"账号或密码错误\"}",
+      "set_cookie": [],
+      "ms": 78.9
+    }
+  ]
+}
