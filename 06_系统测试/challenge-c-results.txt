@@ -1,0 +1,9 @@
+C01 PASS address authentication, default switch and account isolation
+C02 PASS delivery snapshot, multi-item checkout, retry and shared reservation
+C03 PASS demo payment, exact total, idempotency and payment gate
+C04 PASS shipment and tracking order, signature gate and owner lookup
+C05 PASS item after-sales, photo, refund snapshot and exact-once stock restoration
+C06 PASS concurrent last stock reservation, paid cancellation refunds and releases reservation
+C07 PASS SQLite restart preserves addresses, payment, delivery and service results
+C08 PASS Edge address, delivery order and seller service pages without script errors
+8/8 passed

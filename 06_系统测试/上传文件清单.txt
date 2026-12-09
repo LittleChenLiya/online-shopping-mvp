@@ -1,0 +1,12 @@
+9e6551fd5c36dafa0d3e6ea474c79e8f02c96f0c7fe02fe38002d0f30bcdbd9a  tests/challenge-c-acceptance.mjs
+5ff81c4460c0c796bd32f2249238b4cc5e8ab313f7bcc11975e4a086811a745a  docs/review-05/evidence/challenge-a-results.txt
+8eb38176f6dd3dd9e59252bdd898bad974515ece8004544f45ffaf62941b7d99  docs/review-05/evidence/challenge-b/01-cart-checkout.png
+d83d163ef92c0796e6ba156752de844030fd65865d888fa1282b434358e93be0  docs/review-05/evidence/challenge-b/02-order-items.png
+cbd277559e59eb23800e522388dc94642a63f5d33ad27d1b9dea01068b3143ea  docs/review-05/evidence/challenge-b/03-seller-orders.png
+a6b25fa67e69780fff1340d57d0f39e363a3254de247db1298a5ece67dbd4853  docs/review-05/evidence/challenge-b-results.txt
+ce46444fed7b300d6b19ddea051d2e1efeddbdb0a0351472c6867472ec49f1a1  docs/review-05/evidence/challenge-c/01-addresses.png
+482a75feac89667d2887e29754750add2546b6e9cb046bb6341b4719467dceb7  docs/review-05/evidence/challenge-c/02-delivery-order.png
+8b88f4b6417bcdc9d439158d7a3c5a2b3930656ca605c20aa83f2778b7a127b3  docs/review-05/evidence/challenge-c/03-seller-service.png
+14a6e88dbd9f44692e1284afb2c6f609e2a1cb097da45046dba509e77def3c3c  docs/review-05/evidence/challenge-c-results.txt
+b2c779f9807edf943c502a6ea28207d294a862c55f39d217b289238334eee4aa  docs/review-05/evidence/JAR-SHA256.txt
+58528b37ca8185fa771abb14b067e1daa214b388289ebe8537764233e18158d0  docs/review-05/evidence/maven-results.txt
