@@ -1,1 +1,6 @@
-64f2b7fb4119592d78f77bbd8bed2093cfe474f2489628725164a8319b9b70da  backend-java/src/main/java/cn/course/shopping/challenge/CAddresses.java
+# 第五次评审个人成果 · 余昕越
+# SHA-256 与成果包内相对路径；源码快照保持原样
+5eef663c12a7176327448a4ae2b63b60533d121637b0c2381a7493ef07472707  README.md
+b91791294d854c08b74ff2e17a00d354db1c94758326e9b75420f03920f71b8e  文件快照/backend-java/src/main/java/cn/course/shopping/challenge/CAddresses.java
+382179595c7b61cd0becc3ca488a4c5f02e2edce23acd6517d8b25b2190deaf3  第五次评审需求规格说明书.md
+ef9cd628e3b0a5058b98cbf732618d28081120f0d7ec2d9d70c389aac42c1514  运行与合并说明.md
