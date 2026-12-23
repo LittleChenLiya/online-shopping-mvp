@@ -23,7 +23,7 @@ public class Catalog {
         if (tables.intValue() != 2) return SELECT;
         return SELECT.replace(" AS reserved", " + COALESCE((SELECT SUM(i.quantity) FROM b_order_items i " +
             "JOIN b_orders b ON b.id=i.order_id WHERE i.product_id=p.id " +
-            "AND b.status IN ('placed','confirmed','ready')),0) AS reserved");
+            "AND NOT EXISTS (SELECT 1 FROM ap_orders ap WHERE ap.order_id=b.id) AND b.status IN ('placed','confirmed','ready')),0) AS reserved");
     }
     static Map<String,Object> product(Connection c,long id) throws SQLException {return decorate(c,one(c,select(c)+" WHERE p.id=?",id));}
     private static Map<String,Object> decorate(Connection c,Map<String,Object> row) throws SQLException {

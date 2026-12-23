@@ -4,9 +4,11 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 
-/** 仅开放四个前端资源，数据库、Java 源码及归档文件均不作为静态文件提供。 */
+/** 只开放显式注册的前端页面和资源。 */
 @RestController
 public class FrontendController {
+    @GetMapping({"/challenge-c", "/challenge-c/"}) public ResponseEntity<ClassPathResource> challengeC() { return file("challenge-c.html", "text/html;charset=UTF-8"); }
+    @GetMapping("/challenge-c.js") public ResponseEntity<ClassPathResource> challengeCScript() { return file("challenge-c.js", "text/javascript;charset=UTF-8"); }
     @GetMapping({"/challenge-b", "/challenge-b/"}) public ResponseEntity<ClassPathResource> challengeB() { return file("challenge-b.html", "text/html;charset=UTF-8"); }
     @GetMapping("/challenge-b.js") public ResponseEntity<ClassPathResource> challengeBScript() { return file("challenge-b.js", "text/javascript;charset=UTF-8"); }
 
