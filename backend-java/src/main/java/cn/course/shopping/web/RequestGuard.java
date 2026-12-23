@@ -26,6 +26,13 @@ public class RequestGuard extends OncePerRequestFilter {
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'");
         try {
+            boolean acp=request.getRequestURI().matches("/(carts|checkout_sessions)(/[^/;]+(/(cancel|complete))?)?|/api/agent/chat");
+            if (acp && ("POST".equals(request.getMethod()) || "PUT".equals(request.getMethod()))) {
+                byte[] input=request.getInputStream().readNBytes(262145);
+                if(input.length>262144)throw new ApiException(413,"请求过大");
+                chain.doFilter(new BufferedRequest(request,input),response);
+                return;
+            }
             if (!request.getMethod().equals("POST")) { chain.doFilter(request, response); return; }
             if (!"ShopApp".equals(request.getHeader("X-Requested-With"))) throw new ApiException(403, "请求缺少安全标识");
             String origin = request.getHeader("Origin");

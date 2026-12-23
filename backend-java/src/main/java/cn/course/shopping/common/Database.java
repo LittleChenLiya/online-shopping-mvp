@@ -49,6 +49,8 @@ public class Database {
             update(connection, "INSERT OR IGNORE INTO seller VALUES (1,?,?)", "seller", passwordHash);
             cn.course.shopping.challenge.ChallengeSchema.initialize(connection);
             cn.course.shopping.challenge.BSchema.initialize(connection);
+            cn.course.shopping.challenge.CAddresses.initialize(connection);
+            cn.course.shopping.challenge.CSchema.initialize(connection);
             return null;
         });
     }
