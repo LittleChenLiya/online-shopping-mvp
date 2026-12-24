@@ -1,0 +1,43 @@
+401 GET /api/agent/feed
+200 GET /.well-known/acp.json
+400 GET /api/agent/feed?size=101
+200 GET /api/agent/feed?page=2&size=1
+201 POST /carts
+200 GET /carts/cart_6e6c575b-4ae0-4420-83bc-799a40214976
+200 PUT /carts/cart_6e6c575b-4ae0-4420-83bc-799a40214976
+200 POST /carts/cart_6e6c575b-4ae0-4420-83bc-799a40214976/cancel
+404 GET /carts/cart_6e6c575b-4ae0-4420-83bc-799a40214976
+201 POST /checkout_sessions
+200 POST /checkout_sessions/cs_9146029d-6320-4b23-a9ae-6810d810fe85/cancel
+405 POST /checkout_sessions/cs_9146029d-6320-4b23-a9ae-6810d810fe85/cancel
+201 POST /checkout_sessions
+400 POST /checkout_sessions/cs_690c488f-f0de-42a2-97ad-c07749ef7ea2/complete
+409 POST /checkout_sessions/cs_690c488f-f0de-42a2-97ad-c07749ef7ea2/complete
+200 GET /checkout_sessions/cs_690c488f-f0de-42a2-97ad-c07749ef7ea2
+200 POST /checkout_sessions/cs_690c488f-f0de-42a2-97ad-c07749ef7ea2
+200 POST /checkout_sessions/cs_690c488f-f0de-42a2-97ad-c07749ef7ea2/complete
+200 POST /checkout_sessions/cs_690c488f-f0de-42a2-97ad-c07749ef7ea2/complete replay
+409 POST /checkout_sessions/cs_690c488f-f0de-42a2-97ad-c07749ef7ea2/complete replay
+200 GET /api/agent/feed
+200 POST /api/mobile/code
+200 POST /api/mobile/login
+400 POST /api/mobile/login
+200 GET /api/c/orders
+200 POST /api/c/orders/1/pay
+200 POST /api/login
+409 POST /api/b/seller/orders/1
+200 POST /api/mobile/address/1
+200 POST /api/b/seller/orders/1
+200 POST /api/b/seller/orders/1
+200 POST /api/b/seller/orders/1
+201 POST /checkout_sessions
+200 POST /checkout_sessions/cs_027dc9dc-fecf-47a5-b6d9-60e91281a938/complete
+200 POST /api/b/orders/2
+201 POST /checkout_sessions
+200 POST /checkout_sessions/cs_00620ee5-b7a9-4b4b-8f63-9e3002d7427c/complete
+409 POST /api/c/orders/3/pay
+503 POST /api/agent/chat
+201 POST /checkout_sessions
+200 POST /checkout_sessions/cs_c3e860d8-c34d-485e-9d24-1061be75a552/complete
+PASS Edge mobile login, order visibility, address save
+PASS local HTTP + SQLite. Expiry simulated via DB. Chat failure only. No public or model verification.
