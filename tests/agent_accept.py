@@ -44,6 +44,15 @@ def run():
     call(feed+'?size=101',status=400)
     assert call(feed+'?page=2&size=1')['products'][0]['name']=='白杯'
     lines={'line_items':[{'id':'1','quantity':2}]}
+    feed_item=call(feed)['products'][0]
+    assert feed_item['id']=='1' and feed_item['sku']=='G12-1'
+    for endpoint in ['/carts','/checkout_sessions']:
+        result=call(endpoint,{'line_items':[{'id':feed_item['sku'],'quantity':1}]},201)
+        line=result['line_items'][0]
+        assert line.get('item',line)['id']==feed_item['id']
+        call(endpoint+'/'+result['id']+'/cancel',{})
+        call(endpoint,{'line_items':[{'id':'1','quantity':1},{'id':'G12-1','quantity':1}]},400)
+    print('PASS Feed id, SKU normalization and duplicate rejection')
     c='/carts/'+call('/carts',lines,201)['id']
     assert call(c)['totals'][0]['amount']==17800
     assert call(c,{'line_items':[]},method='PUT')['line_items']==[]

@@ -36,6 +36,9 @@ public class AgentFeed {
             list.add(product(c,row.get("id").toString()));
         return out;
     }
+    static String canonicalId(String value){
+        return value.matches("(?i)G12-[1-9][0-9]{0,17}") ? value.substring(4) : value;
+    }
     static ObjectNode product(Connection c,String id)throws SQLException{
         if(!id.matches("[1-9][0-9]{0,17}"))throw bad("id");
         var p=Catalog.product(c,Long.parseLong(id));

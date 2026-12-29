@@ -62,7 +62,7 @@ final class AgentCart {
         var ids=new HashSet<String>();
         long sum=0;
         for(var line:lines){
-            String id=line.path("id").asText();
+            String id=AgentFeed.canonicalId(line.path("id").asText());
             var q=line.path("quantity");
             if(!q.isIntegralNumber()||!q.canConvertToInt()||q.asInt()<1||q.asInt()>1000000||!ids.add(id))throw bad("line_items");
             var p=AgentFeed.product(c,id);

@@ -11,7 +11,8 @@ final class AgentChat {
     static JsonNode ask(Database db,JsonNode body){
         field(body,"session_id",200);
         String question=field(body,"question",1500);
-        String id=body.path("context").path("product_id").asText();
+        var context=body.path("context");
+        String id=db.read(c->ProductContext.resolve(c,context,question));
         String evidence=id.isBlank()?"未指定商品":db.read(c->AgentFeed.product(c,id).without("images").toString());
         String key=System.getenv("DASHSCOPE_API_KEY");
         if(key==null||key.isBlank())throw new Failure(503,"MODEL_UNAVAILABLE","chat");
