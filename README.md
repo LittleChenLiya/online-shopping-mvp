@@ -1,4 +1,17 @@
-# 在线购物系统 · Java 版 / 挑战 A
+# 第12组在线购物系统 · Java 与 Agent+
+
+[项目验收报告](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/第7次项目验收报告) · [需求与用例](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/项目需求与测试对照) · [部署手册](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/构建部署与复测手册) · [历次评审](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/阶段性评审) · [历次验收](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/阶段性成果验收)
+
+网页端支持商品浏览与发布、客户管理、商品预选、下单、模拟支付、配送及售后。Agent+ 通过商品 Feed、购物车、结算和商家咨询接口接入同一商城。Java 17 与 Spring Boot 提供服务，数据保存在 SQLite。
+
+## 集成版快速开始
+
+[源码 39c1b93](https://github.com/LittleChenLiya/online-shopping-mvp/archive/39c1b93175e4829499271c3fcbf5df89a702448a.zip) · [下载 JAR](https://raw.githubusercontent.com/wiki/LittleChenLiya/online-shopping-mvp/acceptance-media/online-shopping-39c1b93.jar) · [自动化运行录屏](https://raw.githubusercontent.com/wiki/LittleChenLiya/online-shopping-mvp/acceptance-media/flow-39c1b93.webm) · [公网演示及有效期](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/Agent%2B公网部署与接入实测)
+
+在 Windows 项目根目录确认 mvn -v 使用 JDK 17，执行 mvn clean verify 后按部署手册设置独立演示库、初始密码和接口密钥，再运行 [start-agent.ps1](start-agent.ps1)。访问 http://127.0.0.1:8006/challenge-c 。[六人分工与成果](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/第6次评审成果总览)
+
+## 早期版本说明
+
 
 面向单一卖家的线下交易系统。基线版保留单商品及游客意向流程；挑战 A 新增多商品、两级分类、搜索、多图与格式化描述、数量库存、客户注册登录、购买历史和卖家客户管理。
 
