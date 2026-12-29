@@ -1,10 +1,18 @@
 # 第12组在线购物系统 · Java 与 Agent+
 
+## 当前验收版本 v0.2.2-agent12
+
+[Docker 镜像免登录下载](https://github.com/LittleChenLiya/online-shopping-mvp/releases/download/v0.2.2-agent12/shopping12.tar.gz) · [镜像校验文件](https://github.com/LittleChenLiya/online-shopping-mvp/releases/download/v0.2.2-agent12/shopping12.sha256) · [Java 17 JAR](https://github.com/LittleChenLiya/online-shopping-mvp/releases/download/v0.2.2-agent12/online-shopping.jar) · [构建和回导验证](https://github.com/LittleChenLiya/online-shopping-mvp/actions/runs/52526972449)
+
+[免登录下载与启动步骤](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/构建部署与复测手册) · [商品自动关联实测](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/Agent%2B阶段3与4验证记录)
+
+镜像名为 `online-shopping-java:0.2.2`，使用 `docker load -i shopping12.tar.gz` 导入。
+
 [项目验收报告](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/第7次项目验收报告) · [需求与用例](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/项目需求与测试对照) · [部署手册](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/构建部署与复测手册) · [历次评审](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/阶段性评审) · [历次验收](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/阶段性成果验收)
 
 网页端支持商品浏览与发布、客户管理、商品预选、下单、模拟支付、配送及售后。Agent+ 通过商品 Feed、购物车、结算和商家咨询接口接入同一商城。Java 17 与 Spring Boot 提供服务，数据保存在 SQLite。
 
-## 集成版快速开始
+## 历史集成版 39c1b93 快速开始
 
 [源码 39c1b93](https://github.com/LittleChenLiya/online-shopping-mvp/archive/39c1b93175e4829499271c3fcbf5df89a702448a.zip) · [下载 JAR](https://raw.githubusercontent.com/wiki/LittleChenLiya/online-shopping-mvp/acceptance-media/online-shopping-39c1b93.jar) · [自动化运行录屏](https://raw.githubusercontent.com/wiki/LittleChenLiya/online-shopping-mvp/acceptance-media/flow-39c1b93.webm) · [公网演示及有效期](https://github.com/LittleChenLiya/online-shopping-mvp/wiki/Agent%2B公网部署与接入实测)
 
