@@ -60,3 +60,18 @@ jobs:
           done
           test "$ready" = 1
           jq -e '.product == null' /tmp/product.json
+      - name: 导出通过启动检查的验收镜像
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[image]'))
+        run: |
+          docker save online-shopping-java:0.2.0 | gzip -1 > shopping12.tar.gz
+          sha256sum shopping12.tar.gz > shopping12.sha256
+      - name: 保存镜像和校验文件
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[image]'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopping12-docker
+          compression-level: 0
+          retention-days: 14
+          path: |
+            shopping12.tar.gz
+            shopping12.sha256
