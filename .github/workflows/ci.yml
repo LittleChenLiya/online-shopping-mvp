@@ -61,21 +61,27 @@ jobs:
           test "$ready" = 1
           jq -e '.product == null' /tmp/product.json
       - name: 导出通过启动检查的验收镜像
-        if: github.ref == 'refs/tags/v0.2.1-agent12' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[image]'))
+        if: github.ref == 'refs/tags/v0.2.2-agent12' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[image]'))
         run: |
           set -eo pipefail
-          docker tag online-shopping-java:0.2.0 online-shopping-java:0.2.1
-          docker save online-shopping-java:0.2.1 | gzip -1 > shopping12.tar.gz
-          docker run --rm --entrypoint cat online-shopping-java:0.2.1 /app/online-shopping.jar > online-shopping.jar
-          docker image rm online-shopping-java:0.2.1
+          docker tag online-shopping-java:0.2.0 online-shopping-java:0.2.2
+          docker save online-shopping-java:0.2.2 | gzip -1 > shopping12.tar.gz
+          docker run --rm --entrypoint cat online-shopping-java:0.2.2 /app/online-shopping.jar > online-shopping.jar
+          docker image rm online-shopping-java:0.2.2
           docker load -i shopping12.tar.gz
-          docker run -d --name restored -p 127.0.0.1:8001:8000 online-shopping-java:0.2.1
+          docker run -d --name restored -p 127.0.0.1:8001:8000 online-shopping-java:0.2.2
           trap 'docker rm -f restored' EXIT
-          curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8001/api/product | jq -e '.product == null'
+          for attempt in $(seq 1 60); do
+            if curl --max-time 3 -fsS http://127.0.0.1:8001/api/product -o /tmp/restored.json && jq -e 'has("product") and .product == null' /tmp/restored.json; then
+              break
+            fi
+            if [ "$attempt" = 60 ]; then docker logs restored; exit 1; fi
+            sleep 1
+          done
           sha256sum online-shopping.jar > online-shopping.sha256
           sha256sum shopping12.tar.gz > shopping12.sha256
       - name: 保存镜像和校验文件
-        if: github.ref == 'refs/tags/v0.2.1-agent12' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[image]'))
+        if: github.ref == 'refs/tags/v0.2.2-agent12' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[image]'))
         uses: actions/upload-artifact@v4
         with:
           name: shopping12-docker
@@ -87,7 +93,7 @@ jobs:
             online-shopping.jar
             online-shopping.sha256
   release-agent12:
-    if: github.ref == 'refs/tags/v0.2.1-agent12'
+    if: github.ref == 'refs/tags/v0.2.2-agent12'
     needs: [validate, docker]
     runs-on: ubuntu-latest
     permissions:
@@ -102,4 +108,4 @@ jobs:
         run: |
           sha256sum -c shopping12.sha256
           sha256sum -c online-shopping.sha256
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title '第12组在线购物系统 0.2.1' --notes '商品咨询自动关联及 SKU 兼容。下载 shopping12.tar.gz 后执行 docker load -i shopping12.tar.gz，镜像名 online-shopping-java:0.2.1。' shopping12.tar.gz shopping12.sha256 online-shopping.jar online-shopping.sha256
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title '第12组在线购物系统 0.2.2' --notes '商品咨询自动关联及 SKU 兼容。下载 shopping12.tar.gz 后执行 docker load -i shopping12.tar.gz，镜像名 online-shopping-java:0.2.2。' shopping12.tar.gz shopping12.sha256 online-shopping.jar online-shopping.sha256
